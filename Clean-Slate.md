@@ -42,15 +42,15 @@ Create a "C4LYY Website" [team](https://github.com/orgs/code4lib/teams) e.g. "C4
 
 - _past-keynotes.yml_
   1. Copy the keynote speaker information from the speakers.yml file into this file
-  2. Add their year, remove the `keynote` boolean
-  3. Move their images from /assets/img/speakers to /assets/img/past-keynotes/
-  4. Update their image-src
+  2. Add their year, (optionally) remove the `keynote` boolean
 
 ### Remove data files
 
+Remove _at least_ these files. This list may not be current.
+
+- community-support*
 - day*\_menu.yml
 - duty\_officer*.yml
-- online-duty-officer-schedule.yml
 - keynote-nominees.yml
 - locations.yml
 - \*-proposals.yml files
@@ -59,11 +59,11 @@ Create a "C4LYY Website" [team](https://github.com/orgs/code4lib/teams) e.g. "C4
 - speakers.yml
 - sponsors.yml
 
-testimonials.yml should be left alone.
+We keep: conf.yml, past-keynotes.yml, and testimonials.yml.
 
 ## Delete unneeded media files
 
-- These often live in assets/img, for instance past year's speaker and sponsor images
+- These often live in assets/img, for instance past year's speaker, community support (conduct), and sponsor images
 - _Do not_ delete the past-keynotes images, "nopics", "badges", "clockface" or "persistent" directories
 
 ## Remove all the presentations and workshops from \_posts
@@ -78,7 +78,7 @@ slides: http://2016.code4lib.org/slides/Kate_Krauss_Code4Lib_Keynote.pptx
 categories: past-keynote
 ```
 
-- Note that "speakers" plural property is changed to "speaker"
+- Note that "speakers" plural property is changed to singular "speaker"
 - _Do not_ remove the _keynotes_ or _examples_ dirs or their contents
 
 ## Comment out or delete content from HTML files
