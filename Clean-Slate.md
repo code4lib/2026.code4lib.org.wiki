@@ -2,16 +2,16 @@
 
 High-level outline:
 
-1. Clone last year's git repo
-1. Reset configuration in the _data directory
-1. Remove assets and posts from last year
-1. Convert last year's keynotes into past keynotes
-1. Remove last year's HTML additions/changes
-1. Configure Google Analytics
-1. Clone the wiki
-1. Set up DNS
-1. Set up GitHub Pages
-1. Set up Slack notifications
+1. [Clone last year's git repo](#clone-last-years-repo)
+1. [Reset configuration in the _data directory](#clean-_data-directory)
+1. [Delete unneeded media files](#delete-unneeded-media-files)
+1. [Remove all the presentations and workshops from _posts](#remove-all-the-presentations-and-workshops-from-_posts)
+1. [Comment out or delete content from HTML files](#comment-out-or-delete-content-from-html-files)
+1. [Configure Google Analytics](#create-a-new-google-analytics-property--add-new-web-committee-members)
+1. [Clone the wiki](#migrate-last-years-github-wiki-from-one-repository-to-another)
+1. [Set up DNS](#setup-the-cname)
+1. [Set up GitHub Pages](#github-pages)
+1. [Set up Slack notifications](#slack-notifications)
 
 ## Clone Last Year's Repo
 
