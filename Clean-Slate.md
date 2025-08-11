@@ -94,11 +94,11 @@ Excluding "assets" and any "\_*" dirs, work through all of the other directories
 
 - ensure you're a member of the **Code4Lib Website Working Group** in Google Analytics (reach out to the past year's Website Group chair if you're not, they should be able to help)
 - create a new property named "YYYY Conference" with the URL format of https://yyyy.code4lib.org
-- update the tracking code in "\_includes/analytics.html" with the new property's ID (e.g. the `ga('create', 'UA-12345678-9', 'auto');` line)
+- update the tracking code in "\_includes/analytics.html" with the new property's ID
 - add any new members of the website group to the analytics account under the **User Management** section
   + they need to have Google-related emails :(
   + give everyone read & analyze, edit, collaborate permissions
-  + adding user's to the web _property_ rather than the root of the group might make the most sense
+  + adding users to the web _property_ rather than the root of the group makes the most sense
 
 ## Migrate last year's GitHub wiki from one repository to another
 
