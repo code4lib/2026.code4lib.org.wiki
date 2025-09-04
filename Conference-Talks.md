@@ -6,7 +6,7 @@
 
 # 1. Proposal Submission
 ## Create Proposal Form
-Form Fields
+Form Fields (make required except where noted)
 * Title
 * Abstract
 * Speaker Name
