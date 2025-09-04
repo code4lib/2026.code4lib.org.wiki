@@ -92,6 +92,8 @@ Excluding "assets" and any "\_*" dirs, work through all of the other directories
 
 ## Create a new Google Analytics property & add new web committee members
 
+This step is **optional**. We did not use analytics in 2026. The data collected in the past was frequently not reviewed. If we do use analytics in the future, we also need to add cookie consent code. See [issue #2](https://github.com/code4lib/2026.code4lib.org/issues/2) for a short discussion.
+
 - ensure you're a member of the **Code4Lib Website Working Group** in Google Analytics (reach out to the past year's Website Group chair if you're not, they should be able to help)
 - create a new property named "YYYY Conference" with the URL format of https://yyyy.code4lib.org
 - update the tracking code in "\_includes/analytics.html" with the new property's ID
