@@ -21,3 +21,5 @@
 ## Issue/PR review
 * We probably don't need to have Google Analytics, and it's maybe not worth the effort to setup and add a cookie banner, etc.
 * Turning off sponsorship details display until it's reviewed for this year.
+* Where are quotes from home page coming from? https://github.com/code4lib/2026.code4lib.org/blob/main/_data/testimonials.yml — haven't really been updated recently.
+* Potential platform to investigate for next year: https://www.drupal.org/project/event_platform — we would need to figure out hosting, and how to share the work between multiple people so it wouldn't just be one person's burden. But having an integrated call-proposal-voting-scheduling system would be great.
