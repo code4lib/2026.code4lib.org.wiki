@@ -8,7 +8,7 @@
 ## Create Proposal Form
 Form Fields
 * Title
-* Absctract
+* Abstract
 * Speaker Name
 * Speaker Affiliation (optional)
 * Speaker Email
