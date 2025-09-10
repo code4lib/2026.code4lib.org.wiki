@@ -1,5 +1,29 @@
 To address [#49](https://github.com/code4lib/2022.code4lib.org/issues/49), we are listing out hardware + software configurations that are known to work when building the Jekyll site. At a bare minimum, you will need ruby, rubygems, and bundler.
 
+## M2 macOS 15 Sequoia
+
+(September, 2025). Using `mise` to manage ruby instead of `rbenv`.
+
+```sh
+$ uname -a && ruby --version && gem --version && bundle --version
+Darwin Clytemnestra 24.6.0 Darwin Kernel Version 24.6.0: Mon Jul 14 11:30:51 PDT 2025; root:xnu-11417.140.69~1/RELEASE_ARM64_T8112 arm64
+ruby 3.3.1 (2024-04-23 revision c56cd86388) [arm64-darwin23]
+3.5.9
+Bundler version 2.7.1
+```
+
+Setup steps:
+
+```sh
+# install homebrew
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+brew install git mise # install git & mise
+git clone https://github.com/code4lib/2026.code4lib.org
+cd 2026.code4lib.org
+mise use ruby@3.3.1
+bundle install
+```
+
 ## macOS 12 Monterey
 
 A typical Macbook Pro (not using Apple M1 silicon).
