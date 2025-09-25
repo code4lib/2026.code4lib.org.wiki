@@ -61,3 +61,40 @@ ruby 3.0.0p0 (2020-12-25 revision 95aff21468) [x86_64-darwin20]
 RubyGems 3.2.3
 Bundler version 2.3.6
 ```
+
+## Linux w/ Docker and Docker Compose >= 2.0
+Using docker avoids the need to locally install jekyll/ruby/bundler/etc.
+
+The instructions below use *nix as an example and should work on MacOS just fine. Windows should work too, just needs the shell commands translated.
+
+1. Make sure docker and docker-compose are installed via your package manager or [the documentation](https://docs.docker.com/engine/install/)
+2. Prepare a project dir somewhere and clone the repository: 
+```
+$ mkdir c4l2026
+$ cd c4l2026
+$ git clone git@github.com:code4lib/2026.code4lib.org.git
+```
+
+3. Create a new file called docker-compose.yml with the following content (edit ports, tty options as you like)
+```
+version: '3.8'
+
+services:
+  jekyll:
+    image: jekyll/jekyll:latest
+    command: jekyll serve --watch --force_polling --host 0.0.0.0
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./2026.code4lib.org:/srv/jekyll
+    working_dir: /srv/jekyll
+    environment:
+      JEKYLL_ENV: development
+    stdin_open: true
+    tty: true
+```
+
+* To run:  `docker-compose -p c4l up -d` in the project directory.
+* To stop: `docker-compose -p c4l down` in the project directory.
+
+The git repository is bound as the working directory in the container so you can make changes normally on your host laptop, and the containerised jekyll will see changes and update. The project `-p c4l` argument is optional, but useful to help separate this docker environment from others if they share resource names.
