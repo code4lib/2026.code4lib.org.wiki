@@ -97,4 +97,4 @@ services:
 * To run:  `docker-compose -p c4l up -d` in the project directory.
 * To stop: `docker-compose -p c4l down` in the project directory.
 
-The git repository is bound as the working directory in the container so you can make changes normally on your host laptop, and the containerised jekyll will see changes and update. The project `-p c4l` argument is optional, but useful to help separate this docker environment from others if they share resource names.
+The git repository is bound as the working directory in the container so you can make changes normally on your host machine, and the containerized jekyll will see changes and update. The project `-p c4l` argument is optional, but useful to help separate this docker environment from others if they share resource names.
