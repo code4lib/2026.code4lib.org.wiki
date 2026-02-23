@@ -33,6 +33,8 @@ For extra credit, optimize images so they look nice and website loads quicker.
 
 To test the speakers script, remove the existing speaker file and run `bundle exec _scripts/speakers.rb _scripts/examples/speakers.csv`. This should add four new speakers, fail to download one image, and successfully download one image.
 
+Remember to reset the github repo after testing.
+
 ## Notes
 
 We used [fromSheetsToJekyll](https://phette23.github.io/fromSheetsToJekyll/) for speaker data in the past, see past years for full instructions.
