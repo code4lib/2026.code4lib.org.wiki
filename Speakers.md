@@ -1,38 +1,38 @@
-## Speaker Images
+## Keynotes
 
-Speaker images will be provided by the conference and workshop committees, they will deposit them in the "Speaker Images" folder of the website committee's shared Google Drive folder. Once we have images, we follow this process to optimize them for the web and utilize on the site:
-
-- Crop the image to be square (1x1 aspect ratio)
-- Reduce the size & quality of the image, aiming to get it under 100kb file size, dimensions don't particularly matter (most from past years were 400px square)
-- Export as a _Progressive JPEG_ (e.g. from Pixlr or other image editor)
-- Add the optimized image to the GitHub repo under the assets/img/speakers folder
-- These images will be referenced in the speakers_final.yml data; if we do not have an image for someone, use a assets/img/nopic image at random (nopic1.jpg through nopic11.jpg)
-
+We edit these into the speakers file manually, since they are the first folks to be added. They differ from other speakers only via a `keynote: true` boolean.
 
 ## Speaker data
 
-Speaker data will be present in the spreadsheets provided by the Preconference and Program Committees. It will likely be present on the same worksheets as program talk and workshop information. The main pieces of information we need are:
+Speaker data will be present in the spreadsheets provided by the Workshops and Program Committees. It will likely be present on the same worksheets as program talk and workshop information. The main pieces of information we need are:
 
 - full name
 - title
 - institution
-- bio (can be HTML)
+- bio (can use HTML)
 
-Once again, [fromSheetsToJekyll](https://phette23.github.io/fromSheetsToJekyll/) is your friend. You want to upload a CSV of speaker data, use the "Jekyll Data File" tab, and select settings such as these:
+We use [the speakers script](https://github.com/code4lib/2026.code4lib.org/blob/main/_scripts/speakers.rb) to convert spreadsheet CSV exports into YAML data for the website. Prior to running the script, edit the CSV's header row so it uses the correct field names: "name", "pronouns", "position-title", "institution", "bio", "slack", "image_src", and "image_alt". Note: we do not use slack handle on the site.
 
-- name
-- id - you can use a duplicate of the full name column with **Slugify** selected (we've also used hashed email addresses as ID in the past but I find this easier since the IDs will be human readable—**whatever method you use, it must match the IDs in the workshop/talk posts' "speakers" array in their frontmatter** )
-- last name (you can use an equation like `=INDEX(SPLIT(${name}, " "),1,2)` to obtain last [sic] name from full name, where `${name}` is the full name column, but you'll need to double check as some people provide additional names that throw off this reductive formula)
-- bio (select **Text**)
-- title
-- institution
-- twitter_handle (not including the "@")
-- slack_handle (not used currently)
-- github_handle (not used currently)
-- keynote (static value of `false` for most speakers)
+Run the script with `bundle exec _scripts/speakers.rb path/to/speakers.csv`. It updates the speakers.yml file in place, adding missing speakers.
 
-Sometimes title and institution are in the same field and another equation like `=INDEX(SPLIT(...))` using a comma delimiter can automate some of the work of splitting these up but, as with names, it will need to be double checked.
+## Speaker Images
 
-Speaker images have to be manually added to each entry as the "image_src" property, though we try to use a consistent file naming convention. You can bulk add the string `image_src: /assets/img/nopics/nopic#.jpg` to every entry and then replace the "#" with a random integer from 1 to 10 to provide randomized placeholder images for everyone.
+Speaker images are also provided by the conference and workshop committees alongside alt text for those images. Sometimes we receive a Google Drive folder of images and a spreadsheet. In that case, download the images, manually rename them using the speaker's `id`, run the script, then edit the `image_src` to match the filenames.
 
-Once these steps are complete, rename the downloaded file to "speakers.yml" and add it to the "_data" directory of the website repo. You can test the outcome by visiting `/speakers/` to see everyone listed. This is also a good way to catch duplicates—sometimes a speaker is doing both a preconference _and_ a program talk, so there's potential for us to list their data twice.
+More recently, we have received a spreadsheet with image URLs in one of its columns. The speakers script attempts to download these images. It will print if it is unable to download an image. Note that some URLs successfully download but are not images (e.g. if someone submits "https://my.resume.site" without a specific image URL); these need to be manually spotted and fixed.
+
+### Optimization
+
+For extra credit, optimize images so they look nice and website loads quicker.
+
+- Crop the image to be square (1x1 aspect ratio)
+- Reduce the size of the image, aiming for dimensions less than 800px squared
+- Run through a file size optimizer like [ImageOptim](https://imageoptim.com/mac)
+
+## Testing
+
+To test the speakers script, remove the existing speaker file and run `bundle exec _scripts/speakers.rb _scripts/examples/speakers.csv`. This should add four new speakers, fail to download one image, and successfully download one image.
+
+## Notes
+
+We used [fromSheetsToJekyll](https://phette23.github.io/fromSheetsToJekyll/) for speaker data in the past, see past years for full instructions.
