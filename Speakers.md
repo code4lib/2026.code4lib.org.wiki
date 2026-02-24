@@ -11,7 +11,7 @@ Speaker data will be present in the spreadsheets provided by the Workshops and P
 - institution
 - bio (can use HTML)
 
-We use [the speakers script](https://github.com/code4lib/2026.code4lib.org/blob/main/_scripts/speakers.rb) to convert spreadsheet CSV exports into YAML data for the website. Prior to running the script, edit the CSV's header row so it uses the correct field names: "name", "pronouns", "position-title", "institution", "bio", "slack", "image_src", and "image_alt". Note: we do not use slack handle on the site.
+We use [the speakers script](https://github.com/code4lib/2026.code4lib.org/blob/main/_scripts/speakers.rb) to convert spreadsheet CSV exports into YAML data for the website. Prior to running the script, edit the CSV's header row so it uses the correct field names: "name", "pronouns", "position-title", "institution", "bio", "slack", "image_src", and "image_alt". Slack is not displayed on the Speakers page but is used for online Community Support volunteers.
 
 Run the script with `bundle exec _scripts/speakers.rb path/to/speakers.csv`. It updates the speakers.yml file in place, adding missing speakers.
 
